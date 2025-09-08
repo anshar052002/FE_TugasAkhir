@@ -1,0 +1,12 @@
+project.afterEvaluate {
+    android.applicationVariants.all { variant ->
+        variant.outputs.all {
+            def variantName = variant.name.capitalize()
+            def bundleTask = tasks.findByName("bundle${variantName}")
+            if (bundleTask != null) {
+                bundleTask.dependsOn(":gallery_saver:mergeReleaseResources")
+                bundleTask.dependsOn(":gallery_saver:processReleaseManifest")
+            }
+        }
+    }
+}
